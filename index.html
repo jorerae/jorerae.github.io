@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Javier Orera, PhD: physics-informed AI and medical devices</title>
+<meta name="description" content="Javier Orera, mechanical and biomedical engineer and applied machine learning scientist. Physics-informed AI for cardiovascular ultrasound and MRI, medical-device R&D, patent inventor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4F7F9;
+    --ink:#13233A;
+    --slate:#56677D;
+    --rule:#D6DEE6;
+    --artery:#C4122F;
+    --artery-soft:#F6DDE1;
+    --measure:44rem;
+  }
+  *{box-sizing:border-box;min-width:0}
+  html{scroll-behavior:smooth;scroll-padding-top:1rem}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Instrument Sans",system-ui,sans-serif;
+    font-size:1.0625rem;line-height:1.6;
+    -webkit-font-smoothing:antialiased;overflow-x:clip;
+  }
+  a{color:inherit;text-decoration-color:var(--artery);text-decoration-thickness:1.5px;text-underline-offset:3px}
+  a:hover{color:var(--artery)}
+  :focus-visible{outline:2.5px solid var(--artery);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem}
+
+  /* nav */
+  nav.top{padding-top:1.25rem}
+  nav.top ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;font-size:.95rem;color:var(--slate)}
+  nav.top a{text-decoration:none}
+  nav.top a:hover{text-decoration:underline}
+
+  /* hero */
+  header.hero{padding-top:3rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,19rem);gap:2rem 3.5rem;align-items:start}
+  .name{font-size:clamp(2.5rem,5.2vw,4.25rem);font-weight:600;letter-spacing:-0.035em;line-height:1;margin:0}
+  .name .deg{font-weight:600;color:var(--slate);white-space:nowrap}
+  .role{font-size:clamp(1.1rem,2vw,1.35rem);margin:1rem 0 0;line-height:1.4;font-weight:500;max-width:36rem}
+  .links{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:1.5rem 0 0;padding:0;list-style:none;font-weight:500}
+  .links .cv{background:var(--ink);color:var(--paper);text-decoration:none;padding:.45rem 1rem;border-radius:999px}
+  .links .cv:hover{background:var(--artery);color:#fff}
+  .summary{margin:2rem 0 0;max-width:38rem;padding-top:1.5rem;border-top:1px solid var(--rule);text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+  .langs{margin:1rem 0 0;font-size:.95rem;color:var(--slate)}
+
+  .side{display:grid;gap:1.25rem}
+  .portrait{display:block;width:100%;height:auto;border-radius:12px}
+  .plot{margin:0}
+  .plot video{display:block;width:100%;height:auto;border-radius:10px;background:#fff;box-shadow:0 1px 0 var(--rule),0 12px 28px -20px rgba(19,35,58,.45)}
+  .plot figcaption{font-size:.8rem;line-height:1.4;color:var(--slate);margin-top:.5rem}
+  .stats{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+  .stats li{display:grid;grid-template-columns:3rem minmax(0,1fr);align-items:baseline;padding:.55rem 0;border-bottom:1px solid var(--rule);font-size:.95rem;color:var(--slate);line-height:1.35}
+  .stats b{font-size:1.6rem;font-weight:600;color:var(--ink);letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+
+  /* sections */
+  section{padding-top:5rem}
+  h2{font-size:1.75rem;font-weight:600;letter-spacing:-0.02em;line-height:1.2;margin:0 0 .35rem}
+  .lede{color:var(--slate);margin:0 0 2rem;max-width:var(--measure)}
+
+  .feature{padding-top:4rem}
+  .feature video{display:block;width:100%;height:auto;border-radius:10px;background:var(--ink)}
+  .feature .cap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:.5rem 3rem;margin-top:1.25rem}
+  .feature .cap p{margin:0;max-width:var(--measure)}
+
+  .rows{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+  .rows > li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:.5rem 3rem;padding:1.75rem 0;border-bottom:1px solid var(--rule)}
+  .rows h3{font-size:1.2rem;font-weight:600;letter-spacing:-0.01em;margin:0;line-height:1.3}
+  .rows .meta{display:block;margin-top:.4rem;font-size:.9rem;color:var(--slate)}
+  .status{display:inline-block;margin-top:.5rem;font-size:.85rem;color:var(--slate)}
+  .status.pending{color:var(--artery);background:var(--artery-soft);padding:.1rem .6rem;border-radius:999px}
+  .rows p{margin:0;max-width:var(--measure)}
+  .rows ul.pts{margin:0;padding-left:1.1rem;max-width:var(--measure)}
+  .rows ul.pts li{margin:0 0 .45rem}
+  .stack{margin-top:.6rem !important;font-size:.9rem;color:var(--slate)}
+
+  .figs{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1rem;margin-top:1rem}
+  .figs figure{margin:0;align-self:start;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:.75rem}
+  .figs img{display:block;width:100%;height:auto}
+  .figs figcaption{font-size:.85rem;color:var(--slate);margin-top:.4rem}
+  .figs a{display:block}
+
+  /* collaborations */
+  .collab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3rem;border-top:1.5px solid var(--ink)}
+  .collab ul{list-style:none;margin:0;padding:0}
+  .collab li{padding:.85rem 0;border-bottom:1px solid var(--rule)}
+  .collab b{font-weight:600;display:block}
+  .collab span{color:var(--slate);font-size:.95rem}
+
+  /* publications */
+  .pubs{margin:0;padding:0;list-style:none}
+  .pubs li{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:1rem;padding:1rem 0;border-bottom:1px solid var(--rule)}
+  .pubs .yr{font-weight:600;color:var(--slate);font-variant-numeric:tabular-nums}
+  .pubs .t{font-weight:500;display:block}
+  .pubs .au{color:var(--slate);font-size:.95rem}
+  .pubs .au b{color:var(--ink);font-weight:600}
+  .pubs .v{font-style:italic;font-size:.95rem}
+  .pubs .q{font-style:normal;font-size:.8rem;font-weight:600;color:var(--artery);margin-left:.35rem}
+  h3.sub{font-size:1.1rem;font-weight:600;margin:2.25rem 0 .25rem}
+
+  /* skills */
+  .focus{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:2rem 3rem;border-top:1.5px solid var(--ink);padding-top:1.75rem}
+  .focus h3{font-size:1.1rem;font-weight:600;margin:0 0 .75rem}
+  .interests{list-style:none;margin:0;padding:0}
+  .interests li{font-size:1.15rem;font-weight:500;letter-spacing:-0.01em;line-height:1.3;padding:.55rem 0;border-bottom:1px solid var(--rule)}
+  .skills{margin:0;display:grid;grid-template-columns:10.5rem minmax(0,1fr);gap:.6rem 1.25rem}
+  .skills dt{font-weight:600}
+  .skills dd{margin:0;color:var(--slate)}
+
+  .awards{margin:0;padding-left:1.1rem;max-width:var(--measure)}
+  .awards li{margin-bottom:.5rem}
+
+
+  /* highlights */
+  .hl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+  .card{margin:0;background:#fff;border:1px solid var(--rule);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+  .card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+  .card .body{padding:.9rem 1rem 1.1rem}
+  .card h3{font-size:1.05rem;font-weight:600;margin:0;line-height:1.3}
+  .card .when{display:block;font-size:.85rem;color:var(--slate);margin:.2rem 0 .45rem}
+  .card p{margin:0;font-size:.95rem}
+  .card.wide{grid-column:1/-1}
+  .card .strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+  .card .strip img{aspect-ratio:4/3}
+  .card .strip.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card .strip.two img{aspect-ratio:16/9}
+  .card.tall img{object-position:center 25%}
+  .figs.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .figs.three img{aspect-ratio:4/3;object-fit:cover}
+  .figs.three .span2{grid-column:span 2}
+  .figs.three .span2 img,.figs.three .span3 img{aspect-ratio:auto;object-fit:contain}
+  .figs.three .span3{grid-column:1/-1}
+  .figs.three .nocrop img{aspect-ratio:auto;object-fit:contain;height:auto}
+  .pubs li.th{grid-template-columns:4.5rem 9rem minmax(0,1fr)}
+  .pubs .thumb{display:block;width:9rem;height:6rem;object-fit:contain;background:#fff;border:1px solid var(--rule);border-radius:6px;padding:.25rem}
+  @media (max-width:900px){.hl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:760px){.figs.three .span2,.figs.three .span3{grid-column:auto}.hl{grid-template-columns:1fr}.figs.three{grid-template-columns:1fr}.pubs li.th{grid-template-columns:1fr}}
+  footer.wrap{margin-top:6rem;padding-bottom:3rem}
+  footer .inner{border-top:1.5px solid var(--ink);padding-top:2.5rem}
+  footer .big{font-size:clamp(1.5rem,3.5vw,2.25rem);font-weight:600;letter-spacing:-0.02em;margin:0 0 1rem}
+  footer small{display:block;margin-top:2rem;color:var(--slate)}
+
+  @media (max-width:760px){
+    header.hero{grid-template-columns:1fr;padding-top:2rem}
+    .side{max-width:22rem}
+    .rows > li,.feature .cap,.figs,.collab,.focus{grid-template-columns:1fr}
+    .pubs li{grid-template-columns:1fr;gap:.15rem}
+    .skills{grid-template-columns:1fr;gap:.1rem}
+    .skills dd{margin-bottom:.6rem}
+  }
+</style>
+</head>
+<body>
+
+<nav class="top wrap" aria-label="Sections">
+  <ul>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#patents">Patents</a></li>
+    <li><a href="#highlights">Highlights</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#collaborations">Collaborations</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero wrap">
+  <div class="intro">
+    <h1 class="name">Javier Orera <span class="deg">· PhD</span></h1>
+    <p class="role">Mechanical and biomedical engineer, applied machine learning scientist</p>
+    <ul class="links">
+      <li><a class="cv" href="cv.pdf">Download CV</a></li>
+      <li><a href="mailto:jvrorera23@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/javier-orera-a1339314b/">LinkedIn</a></li>
+      <li><a href="https://scholar.google.es/citations?user=oalTjAYAAAAJ">Google Scholar</a></li>
+      <li><a href="https://orcid.org/0009-0000-0713-6726">ORCID</a></li>
+      <li><a href="https://github.com/jorerae">GitHub</a></li>
+    </ul>
+    <p class="summary">Multidisciplinary engineer combining data science, physics-based modelling, AI and hands-on medical-device development. I build physics-informed AI that turns sparse clinical data into patient-specific cardiovascular biomarkers, and the hardware that validates it. Seven years of hands-on machine learning, with industry data science at CAF Digital Services and Fersa Bearings, and research in Spain, Germany (TUM, RWTH Aachen), the UK (King&rsquo;s College London) and China (Sichuan University of Technology). Inventor on two patent filings. I want to bring this to robotic and image-guided surgery, AI pipelines for clinical and imaging data, medical-device R&amp;D, cardiovascular digital twins and AI agents for healthcare.</p>
+    <p class="langs">Spanish (native), English C1, German C1, Mandarin Chinese B2, French A2</p>
+  </div>
+  <div class="side">
+    <img class="portrait" src="media/photo.jpg" alt="Javier Orera" width="400" height="400">
+    <figure class="plot">
+      <video id="plot" autoplay muted loop playsinline preload="auto" poster="media/pressure.jpg" aria-label="Live recording from the test bench: aortic, ventricular, setpoint and venous pressure over several heartbeats">
+        <source src="media/pressure.mp4" type="video/mp4">
+      </video>
+      <figcaption>Closed-loop ventricular pressure control, live recording</figcaption>
+    </figure>
+    <ul class="stats" aria-label="Track record">
+      <li><b>4</b><span>JCR papers, 2 Q1 as first author</span></li>
+      <li><b>3</b><span>papers under review</span></li>
+      <li><b>2</b><span>patent filings as inventor</span></li>
+      <li><b>11</b><span>conference talks</span></li>
+      <li><b>8</b><span>theses supervised</span></li>
+      <li><b>13</b><span>academic, clinical and industry partners</span></li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="feature" id="bench" aria-labelledby="bench-h">
+    <video controls preload="none" playsinline poster="media/poster.jpg" aria-label="Video tour of the tilting cardiovascular test bench">
+      <source src="media/bench.mp4" type="video/mp4">
+    </video>
+    <div class="cap">
+      <h2 id="bench-h">Tilting cardiovascular test bench</h2>
+      <p>A full-scale heart-and-vessels simulator for testing medical devices under pulsatile flow and changing posture: pneumatic ventricle and atrium, Abbott mechanical heart valves, a 49-vessel silicone arterial network with collapsible veins, and a motorised platform that tilts the whole circulation from upright to head-down. Designed, manufactured and commissioned in-house. <a href="media/rig-poster.jpg">View the full technical poster</a></p>
+    </div>
+  </section>
+
+  <section class="feature" id="china" aria-labelledby="china-h">
+    <figure style="margin:0">
+      <img src="media/xinxiang-remarks.jpg" alt="Javier Orera giving opening remarks as distinguished expert at the International Conference on Additive Manufacturing, Xinxiang University, China" width="980" height="653" style="display:block;width:100%;height:auto;border-radius:10px">
+    </figure>
+    <div class="cap">
+      <h2 id="china-h">Distinguished expert, Xinxiang University, China</h2>
+      <p>Opening remarks and invited talk at the International Conference on Industry-University-Research Application of Additive Manufacturing (June 2026), on designing an artificial arterial system with 3D-printed mold silicone casting, and lectures to students delivered in Chinese. <a href="https://www.unizar.es/actualidad/vernoticia_ng.php?id=97825&amp;idh=13475">University of Zaragoza news</a></p>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="work-h">
+    <h2 id="work-h">Selected work</h2>
+    <p class="lede">Physics-informed AI for cardiovascular ultrasound and MRI signals, medical-device design and manufacturing, and experimental validation.</p>
+    <ul class="rows">
+      <li>
+        <div>
+          <h3>Artificial ventricle with learning-based pressure control</h3>
+          <span class="status pending">Patent pending, inventor</span>
+        </div>
+        <div>
+          <ul class="pts">
+            <li>Pneumatically driven silicone membrane in a rigid transparent chamber, with seats for mitral and aortic bileaflet valves.</li>
+            <li>Closed-loop control from PID and state-space pole placement to iterative learning control with an LSTM beat-to-beat planner.</li>
+            <li><b>3.3&times; lower RMS tracking error</b> and <b>5.4&times; lower mean absolute error</b> than PID; systolic plateau held within 0.5&nbsp;mmHg of target.</li>
+          </ul>
+          <p class="stack">Mechanical design, CAD, 3D printing, machining, control engineering, LSTM, NI DAQ</p>
+        </div>
+        <div class="figs">
+          <figure><a href="media/exploded.jpg"><img src="media/exploded.jpg" alt="Exploded isometric view of the artificial ventricular chamber: transparent PMMA enclosure, silicone membrane, valve rings, bileaflet prostheses, pressure transducer and inclined tray" loading="lazy" width="1430" height="945"></a><figcaption>Exploded view of the ventricular chamber</figcaption></figure>
+          <figure><a href="media/circuit-3d.jpg"><img src="media/circuit-3d.jpg" alt="Colour 3D view of the closed cardiovascular circuit: preload reservoir, atrial and ventricular chambers, silicone aorta and arterial network, venous return, peripheral resistances, and the pneumatic drive with proportional valves" loading="lazy" width="1800" height="984"></a><figcaption>The chamber within the closed circuit: hydraulic and pneumatic lines and pressure taps</figcaption></figure>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Physics-informed AI for cardiovascular diagnostics</h3>
+          <span class="status">2 Q1 papers, 3 under review</span>
+        </div>
+        <div>
+          <ul class="pts">
+            <li>Created <b>RoePINNs</b>, which embed finite-volume CFD solvers in physics-informed neural networks: an order of magnitude more accurate than standard PINNs in flows with discontinuities.</li>
+            <li>PINN pipelines that infer non-invasive biomarkers (arterial stiffness, wall viscoelasticity, pulse wave velocity, cardiac output, lumen area) from Echo-Doppler, applanation tonometry and MRI.</li>
+            <li>Scaling from the 8-vessel benchmarks in the literature to a configurable network of more than 50 in-vivo vessels, as automated, reproducible PyTorch training pipelines.</li>
+          </ul>
+          <p class="stack">PyTorch, TensorFlow, JAX, Weights &amp; Biases, scientific ML, inverse problems</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>AI agents for clinical workflows</h3>
+          <span class="status">In development</span>
+        </div>
+        <div>
+          <ul class="pts">
+            <li>Multi-agent pipeline that automates Doppler acquisition, probabilistic image segmentation, PINN reconstruction, expert validation and clinical reporting, with Universidade da Coruña.</li>
+            <li>Voice-controlled AI agent that operates the test bench and simulates pathologies.</li>
+          </ul>
+          <p class="stack">LLM agents, Claude API, computer vision, workflow automation</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Clinical imaging and in-vivo studies</h3>
+          <span class="status">Experimental validation</span>
+        </div>
+        <div>
+          <ul class="pts">
+            <li>Designed a multi-region vascular MRI protocol (3D MRA, cine bSSFP, 2D PC-MRI, 4D Flow) for the GE SIGNA 3T PET/MR at IIS La Fe; won competitive access to the ReDIB imaging network and prepared the ethics submission.</li>
+            <li>In-vivo campaign of simultaneous Doppler and tonometry with DiaTecne and Dr Paolo Salvi: the dataset behind the viscoelasticity and PWV work.</li>
+          </ul>
+          <p class="stack">MRI (GE SIGNA 3T), Echo-Doppler and B-mode ultrasound (GE Versana), PulsePen tonometry, ethics protocols</p>
+        </div>
+        <div class="figs three">
+          <figure class="nocrop"><img src="media/doppler.jpg" alt="Javier Orera acquiring a carotid Echo-Doppler recording on a volunteer" loading="lazy"><figcaption>Carotid Echo-Doppler acquisition</figcaption></figure>
+          <figure class="nocrop"><img src="media/salvi-tonometry.jpg" alt="Dr Paolo Salvi performing applanation tonometry on Javier Orera during the in-vivo campaign" loading="lazy"><figcaption>Applanation tonometry with Dr Paolo Salvi, in-vivo campaign, May 2025</figcaption></figure>
+          <figure><a href="media/paper-cbm.jpg"><img src="media/paper-cbm.jpg" alt="Figure: network of elastic arteries, measured lumen area data, and time-resolved reconstructed Young modulus, flow and pressure signals" loading="lazy" style="object-fit:contain;background:#fff"></a><figcaption>Time-resolved reconstruction of flow, pressure and stiffness</figcaption></figure>
+          <figure><a href="media/doppler-segmentation.jpg"><img src="media/doppler-segmentation.jpg" alt="B-mode ultrasound frame of the carotid with probabilistic segmentation of the upper and lower arterial walls and the measured diameter" loading="lazy"></a><figcaption>AI segmentation of the carotid walls on B-mode ultrasound</figcaption></figure>
+          <figure class="span2"><a href="media/doppler-screen.jpg"><img src="media/doppler-screen.jpg" alt="Pulsed-wave Doppler screen of the carotid with wall segmentation, 13 sampling positions and the extracted maximum-velocity envelope" loading="lazy"></a><figcaption>Pulsed-wave Doppler on the GE Versana with wall segmentation and the extracted velocity envelope, from the paper on time-resolved lumen area reconstruction with PINNs</figcaption></figure>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Silicone vascular phantoms</h3>
+          <span class="status">Manufacturing and testing</span>
+        </div>
+        <div>
+          <ul class="pts">
+            <li>Arteries and veins, including patient-specific CT geometries, cast in silicone with 3D-printed molds.</li>
+            <li>Elastomers characterised with Instron uniaxial tests and a custom pressure–area (tube-law) bench in expansion and collapse.</li>
+          </ul>
+          <p class="stack">Mold design, silicone casting, Instron testing, experimental mechanics</p>
+        </div>
+        <div class="figs three">
+          <figure class="span3"><a href="media/silicone-fabrication.jpg"><img src="media/silicone-fabrication.jpg" alt="Silicone aortic arch fabrication: 3D-printed molds, silicone injection, 3-hour curing and demolding" loading="lazy"></a><figcaption>Silicone casting of an aortic arch, from 3D-printed mold to demolded vessel</figcaption></figure>
+          <figure class="span3"><a href="media/aorta-cad.jpg"><img src="media/aorta-cad.jpg" alt="Two-part casting mold for the patient-specific aorta: cavity half, and pin half with the soluble PVA core seated in its cavity" loading="lazy"></a><figcaption>Patient-specific aorta from CT, designed in Autodesk Fusion: two-part casting mold with the soluble PVA core (red) seated in the pin half</figcaption></figure>
+          <figure class="nocrop"><a href="media/silicone-tree.jpg"><img src="media/silicone-tree.jpg" alt="Full silicone arterial tree on the rig, labelled from the Circle of Willis to the tibial arteries" loading="lazy"></a><figcaption>The full silicone arterial tree, from the Circle of Willis to the tibial arteries</figcaption></figure>
+          <figure class="span2"><a href="media/silicone-samples.jpg"><img src="media/silicone-samples.jpg" alt="Silicone carotid, jugular, aorta and vena cava samples in the transmural pressure–area test chamber" loading="lazy"></a><figcaption>Silicone arteries and veins in the pressure–area test chamber</figcaption></figure>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="patents" aria-labelledby="pat-h">
+    <h2 id="pat-h">Patents</h2>
+    <p class="lede">Two inventions arising from the cardiovascular test-bench programme.</p>
+    <ul class="rows">
+      <li>
+        <div>
+          <h3>Artificial ventricular pneumatic chamber with learning-based pressure control</h3>
+          <span class="status pending">Under evaluation by the University of Zaragoza Technology Transfer Office, PCT route planned</span>
+        </div>
+        <div>
+          <p>Pressurised flexible-element pump in a rigid chamber, with a beat-to-beat learning control system that adapts its pressure waveform to the connected circuit. For cardiovascular simulators, cardiac-device test benches and cardiopulmonary bypass. Inventors: J. Orera Echeverría, J. Murillo, E. Calvo.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Tilting cardiovascular test bench for medical-device testing</h3>
+          <span class="status pending">Application in preparation</span>
+        </div>
+        <div>
+          <p>Full-scale beating-heart and vessel simulator on a motorised tilting platform (120 &times; 120 cm, linear actuator with position feedback) that reproduces postural changes, upright, horizontal and head-down, for testing cardiovascular devices under physiological conditions.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="highlights" aria-labelledby="hl-h">
+    <h2 id="hl-h">Highlights</h2>
+    <p class="lede">Invited talks, conference contributions and awards.</p>
+    <div class="hl">
+      <figure class="card wide">
+        <div class="strip">
+          <img src="media/xinxiang-talk.jpg" alt="Javier Orera presenting 3D-printed mold silicone casting of arteries at Xinxiang University" loading="lazy">
+          <img src="media/xinxiang-remarks.jpg" alt="Javier Orera giving opening remarks at the International Conference on Additive Manufacturing, Xinxiang" loading="lazy">
+          <img src="media/xinxiang-certificate.jpg" alt="Javier Orera receiving a certificate on stage at Xinxiang University" loading="lazy">
+        </div>
+        <figcaption class="body">
+          <h3>International Conference on Industry-University-Research Application of Additive Manufacturing</h3>
+          <span class="when">Xinxiang University, China, June 2026</span>
+          <p>Distinguished expert. Opening remarks and invited talk, &ldquo;Design of an artificial arterial system using 3D-printed mold silicone casting&rdquo;. Lectures to students delivered in Chinese. <a href="https://www.unizar.es/actualidad/vernoticia_ng.php?id=97825&amp;idh=13475">University of Zaragoza news</a></p>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <img src="media/nafte-award.jpg" alt="Award ceremony for best bachelor's theses at the University of Zaragoza School of Engineering" loading="lazy">
+        <figcaption class="body">
+          <h3>Näfte Award for Best Bachelor&rsquo;s Thesis</h3>
+          <span class="when">University of Zaragoza, 2020</span>
+          <p>Awarded for the thesis on a load-reproduction controller for the V52 wind-turbine test bench, carried out at RWTH Aachen University. One of three best-thesis awards received.</p>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <img src="media/heart-talk.jpg" alt="Javier Orera presenting the first pressure-controlled artificial heart prototype" loading="lazy">
+        <figcaption class="body">
+          <h3>Research seminar on the pressure-controlled artificial ventricle</h3>
+          <span class="when">I3A, University of Zaragoza</span>
+          <p>Presentation of the first working prototype of the pneumatic ventricle and its closed-loop pressure control.</p>
+        </figcaption>
+      </figure>
+      <figure class="card tall">
+        <img src="media/artery2025.jpg" alt="Javier Orera next to his poster at ARTERY 2025 in Valencia" loading="lazy">
+        <figcaption class="body">
+          <h3>ARTERY 2025 Congress</h3>
+          <span class="when">Valencia, October 2025</span>
+          <p>Poster presentation, &ldquo;Fitting of pulse wave velocity versus lumen diameter using local estimations&rdquo;.</p>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <img src="media/cfc-chile.jpg" alt="Javier Orera at the IACM Computational Fluids Conference in Santiago de Chile" loading="lazy">
+        <figcaption class="body">
+          <h3>23rd IACM Computational Fluids Conference (CFC 2025)</h3>
+          <span class="when">Santiago de Chile, March 2025</span>
+          <p>Oral presentation on physics-informed neural networks for arterial flow modelling.</p>
+        </figcaption>
+      </figure>
+      <figure class="card tall">
+        <img src="media/aorta-talk.jpg" alt="Javier Orera giving a talk on flow computation in a healthy adult aorta" loading="lazy">
+        <figcaption class="body">
+          <h3>Conference presentation on flow reconstruction in the thoracic aorta</h3>
+          <span class="when">Oral presentation, 2025</span>
+          <p>Physics-informed prediction of flow, lumen area and pulse wave velocity in a healthy adult aortic network.</p>
+        </figcaption>
+      </figure>
+      <figure class="card tall">
+        <img src="media/caseib.jpg" alt="Javier Orera at the CASEIB 2025 congress of the Spanish Society of Biomedical Engineering" loading="lazy">
+        <figcaption class="body">
+          <h3>CASEIB 2025, Annual Congress of the Spanish Society of Biomedical Engineering</h3>
+          <span class="when">Zaragoza, November 2025</span>
+          <p>Oral presentation, &ldquo;Non-invasive arterial wall Young modulus and cardiac output reconstruction from scarce data using physics-informed neural networks&rdquo;.</p>
+        </figcaption>
+      </figure>
+      <figure class="card wide">
+        <div class="strip two">
+          <img src="media/olympiad-medal.jpg" alt="Javier Orera receiving his medal at the Aragon Physics Olympiad ceremony" loading="lazy">
+          <img src="media/olympiad-group.jpg" alt="Prize winners of the XXVI Aragon Physics Olympiad" loading="lazy">
+        </div>
+        <figcaption class="body">
+          <h3>XXVI Aragon Physics Olympiad</h3>
+          <span class="when">Zaragoza, March 2015</span>
+          <p>Fourth place among 131 students from 35 schools across Aragon. Photographs: Olimpiada Aragonesa de Física and Heraldo de Aragón.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="experience" aria-labelledby="exp-h">
+    <h2 id="exp-h">Experience</h2>
+    <p class="lede">Professional and research positions, most recent first.</p>
+    <ul class="rows">
+      <li>
+        <div><h3>Predoctoral Researcher, Cardiovascular AI and Medical Devices</h3><span class="meta">I3A, University of Zaragoza<br>Sep 2023 – present, Zaragoza</span></div>
+        <div><p>Physics-informed AI for cardiovascular diagnostics, a full-scale cardiovascular test bench and two patent filings. Co-supervise 2 MSc and 6 BSc theses on AI, robotics and medical devices; coordinate 13 academic, clinical and industry partners; write funding and innovation proposals.</p></div>
+      </li>
+      <li>
+        <div><h3>Data Scientist, AI Group</h3><span class="meta">CAF Digital Services (CAF Group, rail transport)<br>Sep 2022 – Feb 2023, Madrid</span></div>
+        <div><p>Spark-SQL and Pandas pipelines for large fleet sensor and alarm data. Ranked alarm importance with feature selection, dimensionality reduction and Monte Carlo simulation, and trained supervised models (scikit-learn, PyTorch) linking alarms to maintenance events for condition-based maintenance.</p></div>
+      </li>
+      <li>
+        <div><h3>Research Assistant, Data-driven Materials Modeling</h3><span class="meta">Technical University of Munich (TUM), Prof. P.-S. Koutsourelakis<br>Sep 2021 – Sep 2022, Munich</span></div>
+        <div><p>Hierarchical latent-graph probabilistic generative models (VAEs) to design metal–organic frameworks with optimised properties, within the ARTEMIS AI-for-materials network. Teaching assistant for Modeling in Structural Mechanics.</p></div>
+      </li>
+      <li>
+        <div><h3>R&amp;D Project Engineer</h3><span class="meta">Fersa Bearings (Fersa Innova)<br>Sep 2020 – Dec 2020, Zaragoza</span></div>
+        <div><p>FEM contact simulations of bearings, customer-requirement verification, metrology, quality engineering and ERP.</p></div>
+      </li>
+      <li>
+        <div><h3>Research Assistant, Physics-guided Neural Networks</h3><span class="meta">I3A, University of Zaragoza, Prof. M. Doblaré and Dr J. Ayensa<br>Sep 2019 – Sep 2021, Zaragoza</span></div>
+        <div><p>Physics-guided neural networks with internal variables that learn and explain nonlinear material behaviour, trained in TensorFlow on Abaqus–MATLAB co-simulation data. Led to a journal paper and talks at ECCOMAS 2022 and STAMS 2022.</p></div>
+      </li>
+      <li>
+        <div><h3>Research Assistant</h3><span class="meta">RWTH Aachen University, CWD and ISEA<br>Sep 2018 – Sep 2019, Aachen</span></div>
+        <div><p>MATLAB controller reproducing SIMPACK multibody powertrain loads on the V52 wind-turbine test bench (bachelor's thesis, three best-thesis awards). Automated evaluation of battery and supercapacitor tests.</p></div>
+      </li>
+    </ul>
+
+    <h3 class="sub">Education</h3>
+    <ul class="rows">
+      <li><div><h3>PhD in Fluid Mechanics</h3><span class="meta">University of Zaragoza, 2024 – 2027</span></div><div><p>Physics-informed machine learning and experimental platforms for non-invasive cardiovascular characterisation.</p></div></li>
+      <li><div><h3>MSc in Industrial Engineering (Mechanical)</h3><span class="meta">University of Zaragoza, 2019 – 2021</span></div><div><p>GPA 8.24/10, thesis 9.0/10.</p></div></li>
+      <li><div><h3>BSc in Industrial Technologies Engineering (Mechanical)</h3><span class="meta">University of Zaragoza, 2015 – 2019</span></div><div><p>GPA 8.01/10, 4th in cohort. Erasmus year at RWTH Aachen University.</p></div></li>
+    </ul>
+  </section>
+
+  <section id="collaborations" aria-labelledby="col-h">
+    <h2 id="col-h">Collaborations</h2>
+    <p class="lede">Clinical, industrial and academic partners.</p>
+    <div class="collab">
+      <ul>
+        <li><b>Abbott, Global Healthcare &amp; Research</b><span>Mechanical heart-valve prostheses for the test bench</span></li>
+        <li><b>GE Healthcare</b><span>Doppler ultrasound with the GE Versana system</span></li>
+        <li><b>DiaTecne s.r.l. and IRCCS Istituto Auxologico Italiano</b><span>In-vivo tonometry and Doppler campaign, with Dr Paolo Salvi</span></li>
+        <li><b>Técnicas Radiofísicas</b><span>Manufacturing of test-bench components</span></li>
+        <li><b>King&rsquo;s College London</b><span>Haemodynamic modelling, with Dr Jordi Alastruey; invited seminar at the CMIB Lab</span></li>
+        <li><b>Sichuan University–Pittsburgh Institute, Biofluid Lab</b><span>MRI post-processing, with Dr Yue Qiu</span></li>
+        <li><b>IIS La Fe and ReDIB, Valencia</b><span>Vascular MRI and 4D Flow on the GE SIGNA 3T PET/MR, Biomedical Imaging Research Group</span></li>
+      </ul>
+      <ul>
+        <li><b>Universidade da Coruña, GiiLab</b><span>Probabilistic ultrasound segmentation and AI agents, with Dr Abraham Prieto</span></li>
+        <li><b>University of Zaragoza, Faculty of Medicine</b><span>Surgery and physiotherapy: hemodynamic measurements in patients</span></li>
+        <li><b>University of Santiago de Compostela, Medicine</b><span>Clinical medicine</span></li>
+        <li><b>I3A RoPeRT group (robotics, vision and AI)</b><span>Control of the artificial ventricle, with Dr Carlos Sagüés</span></li>
+        <li><b>I3A GIFMA group (manufacturing and metrology)</b><span>CAD, 3D printing and precision manufacturing</span></li>
+        <li><b>INMA, Aragon Institute of Nanoscience and Materials</b><span>Precision hydraulic components and uniaxial testing</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="publications" aria-labelledby="pub-h">
+    <h2 id="pub-h">Publications</h2>
+    <p class="lede">Full and up-to-date list on <a href="https://scholar.google.es/citations?user=oalTjAYAAAAJ">Google Scholar</a>.</p>
+    <h3 class="sub">Journal articles (JCR)</h3>
+    <ol class="pubs" reversed>
+      <li class="th"><span class="yr">2026</span><img class="thumb" src="media/paper-cbm.jpg" alt="Network of elastic arteries with reconstructed signals and parameters" loading="lazy"><div><a class="t" href="https://doi.org/10.1016/j.compbiomed.2026.111472">Reconstructing in-vitro and in-vivo signals and parameters in networks of elastic vessels using physics-informed neural networks</a><span class="au"><b>J. Orera</b>, J. Mairal, L. Sánchez-Fuster, J. Murillo. </span><span class="v">Computers in Biology and Medicine 203, 111472</span><span class="q">Q1</span></div></li>
+      <li class="th"><span class="yr">2026</span><img class="thumb" src="media/paper-cnm.jpg" alt="Patient-specific 1D arterial network with terminal resistances" loading="lazy"><div><a class="t" href="https://doi.org/10.1002/cnm.70231">A calibration framework for patient-specific 1D arterial models</a><span class="au">J. Murillo, J. Mairal, L. Sánchez-Fuster, <b>J. Orera</b>. </span><span class="v">Int. J. for Numerical Methods in Biomedical Engineering 42, e70231</span></div></li>
+      <li class="th"><span class="yr">2025</span><img class="thumb" src="media/paper-roepinns.jpg" alt="RoePINN finite-volume stencil and collocation points" loading="lazy"><div><a class="t" href="https://doi.org/10.1016/j.cma.2025.117933">RoePINNs: An integration of advanced CFD solvers with physics-informed neural networks and application in arterial flow modeling</a><span class="au"><b>J. Orera</b>, J. Ramírez, P. García-Navarro, J. Murillo. </span><span class="v">Computer Methods in Applied Mechanics and Engineering 440, 117933</span><span class="q">Q1</span></div></li>
+      <li class="th"><span class="yr">2025</span><img class="thumb" src="media/paper-mms.jpg" alt="Physically guided neural network with predictive and explanatory networks" loading="lazy"><div><a class="t" href="https://doi.org/10.1177/10812865241257850">Predicting and explaining nonlinear material response using deep physically guided neural networks with internal variables</a><span class="au">J. Ayensa-Jiménez, <b>J. Orera-Echeverría</b>, M. Doblaré. </span><span class="v">Mathematics and Mechanics of Solids 30(2), 573–598</span><span class="q">Q2</span></div></li>
+    </ol>
+    <h3 class="sub">Under review</h3>
+    <ol class="pubs">
+      <li><span class="yr">2026</span><div><span class="t">Inference of thoracic aortic diastolic area and arterial wall stiffness using physics-informed neural networks from in-silico and in-vivo data</span><span class="au"><b>J. Orera</b>, Y. Estévez-Figueiras, A. Prieto-García, J. Alastruey, J. Murillo. </span><span class="v">Computer Methods and Programs in Biomedicine</span></div></li>
+      <li><span class="yr">2026</span><div><span class="t">Combined visco-elasticity and pulse wave velocity reconstruction in patient-specific in-vivo arteries using PINNs</span><span class="au"><b>J. Orera</b>, Y. Estévez-Figueiras, A. Prieto-García, J. Murillo. </span><span class="v">Int. J. for Numerical Methods in Biomedical Engineering</span></div></li>
+      <li><span class="yr">2026</span><div><span class="t">Non-invasive central haemodynamic reconstruction and parameter estimation using physics-informed neural networks</span><span class="au">J. Mairal, J. Alastruey, <b>J. Orera</b>, J. Murillo. </span><span class="v">Computers in Biology and Medicine</span></div></li>
+    </ol>
+    <h3 class="sub">Selected conference talks</h3>
+    <ul class="awards">
+      <li>Distinguished expert and invited talk: Int. Conference on Industry-University-Research Application of Additive Manufacturing, Xinxiang University, China, 2026</li>
+      <li>Computing in Cardiology (CinC), Karlsruhe, 2024</li>
+      <li>AIFLUIDs, 1st Int. Symposium on AI and Fluid Mechanics, Chania, 2025</li>
+      <li>IACM Computational Fluids Conference, Santiago de Chile, 2025</li>
+      <li>ECCOMAS Congress, Lisbon, 2024; ARTERY 2025, Valencia; CASEIB 2025, Zaragoza</li>
+    </ul>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-h">
+    <h2 id="skills-h" style="margin-bottom:1.5rem">Interests and core skills</h2>
+    <div class="focus">
+      <div>
+        <h3>Career interests</h3>
+        <ul class="interests">
+          <li>Robotic and image-guided surgery</li>
+          <li>AI and ML pipelines for clinical and medical-imaging data</li>
+          <li>Medical-device R&amp;D, from prototype to clinical validation</li>
+          <li>Cardiovascular digital twins</li>
+          <li>AI agents for healthcare</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Core skills</h3>
+        <dl class="skills">
+          <dt>ML and AI</dt><dd>Physics-informed neural networks, scientific ML, inverse problems, deep learning (MLP, LSTM, VAE, graph NNs), probabilistic and Bayesian ML, generative models, LLMs and AI agents</dd>
+          <dt>Software and MLOps</dt><dd>Python (NumPy, SciPy, Pandas), PyTorch, TensorFlow/Keras, JAX, scikit-learn, Spark/SQL, end-to-end ML pipelines, experiment tracking (W&amp;B), MATLAB/Simulink, C/C++</dd>
+          <dt>Modelling and simulation</dt><dd>CFD (finite-volume solvers), cardiovascular models, FEM (Abaqus), multibody dynamics (SIMPACK), Ansys Fluent</dd>
+          <dt>Medical devices</dt><dd>Mock circulatory loops, test-bench design, heart-valve prostheses, silicone vascular phantoms, Instron testing, pressure and flow sensing</dd>
+          <dt>Control and electronics</dt><dd>PID, state-space pole placement, iterative learning control, LSTM-based control, NI DAQ, Arduino, proportional valves, actuators</dd>
+          <dt>Clinical data and imaging</dt><dd>Echo-Doppler and B-mode ultrasound, applanation tonometry, MRI (4D Flow, PC-MRI, 3D MRA, cine bSSFP), AI image segmentation</dd>
+          <dt>Mechanical design</dt><dd>CAD (Autodesk Fusion, AutoCAD), manufacturing drawings, 3D printing, mold design, silicone casting, design for machining</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="awards" aria-labelledby="aw-h">
+    <h2 id="aw-h" style="margin-bottom:1.25rem">Awards and training</h2>
+    <ul class="awards">
+      <li>Competitive access to ReDIB, Spain&rsquo;s distributed biomedical imaging infrastructure (Imaging La Fe node, 2026)</li>
+      <li>Three Best Bachelor&rsquo;s Thesis awards, University of Zaragoza (2020)</li>
+      <li>Fersa Chair Award for Talent and Innovation, and 3rd place in the Reto INNOVA challenge, Fersa Bearings (2018)</li>
+      <li>Arterial tonometry training workshop, DiaTecne and IRCCS Istituto Auxologico Italiano (2026); ARTERY 2025 Training School</li>
+      <li>Industrial property, licensing and technology transfer, University of Zaragoza OTRI (2026)</li>
+      <li>Stanford CS229 Machine Learning; Deep Learning Specialization, DeepLearning.AI; Deep Learning Summer School, Tsinghua University</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="wrap" id="contact"><div class="inner">
+  <p class="big">Contact</p>
+  <ul class="links">
+    <li><a class="cv" href="mailto:jvrorera23@gmail.com">jvrorera23@gmail.com</a></li>
+    <li><a href="https://www.linkedin.com/in/javier-orera-a1339314b/">LinkedIn</a></li>
+    <li><a href="cv.pdf">CV (PDF)</a></li>
+  </ul>
+  <small>© 2026 Javier Orera</small>
+</div></footer>
+
+<script>
+{
+  const v=document.getElementById('plot');
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();v.controls=true;}
+}
+</script>
+</body>
+</html>
