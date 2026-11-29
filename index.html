@@ -54,9 +54,9 @@
   .plot{margin:0}
   .plot video{display:block;width:100%;height:auto;border-radius:10px;background:#fff;box-shadow:0 1px 0 var(--rule),0 12px 28px -20px rgba(19,35,58,.45)}
   .plot figcaption{font-size:.8rem;line-height:1.4;color:var(--slate);margin-top:.5rem}
-  .stats{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
-  .stats li{display:grid;grid-template-columns:3rem minmax(0,1fr);align-items:baseline;padding:.55rem 0;border-bottom:1px solid var(--rule);font-size:.95rem;color:var(--slate);line-height:1.35}
-  .stats b{font-size:1.6rem;font-weight:600;color:var(--ink);letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+  .stats{grid-column:1/-1;list-style:none;margin:1rem 0 0;padding:0;border-top:1.5px solid var(--ink);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 1.5rem}
+  .stats li{padding:.9rem 0 0;font-size:.92rem;color:var(--slate);line-height:1.35}
+  .stats b{display:block;font-size:2rem;font-weight:600;color:var(--ink);letter-spacing:-0.02em;font-variant-numeric:tabular-nums;line-height:1.1;margin-bottom:.2rem}
 
   /* sections */
   section{padding-top:5rem}
@@ -145,8 +145,10 @@
   footer .big{font-size:clamp(1.5rem,3.5vw,2.25rem);font-weight:600;letter-spacing:-0.02em;margin:0 0 1rem}
   footer small{display:block;margin-top:2rem;color:var(--slate)}
 
+  @media (max-width:1000px) and (min-width:761px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
   @media (max-width:760px){
     header.hero{grid-template-columns:1fr;padding-top:2rem}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem 1.5rem}
     .side{max-width:22rem}
     .rows > li,.feature .cap,.figs,.collab,.focus{grid-template-columns:1fr}
     .pubs li{grid-template-columns:1fr;gap:.15rem}
@@ -193,15 +195,15 @@
       </video>
       <figcaption>Closed-loop ventricular pressure control, live recording</figcaption>
     </figure>
-    <ul class="stats" aria-label="Track record">
-      <li><b>4</b><span>JCR papers, 2 Q1 as first author</span></li>
-      <li><b>3</b><span>papers under review</span></li>
-      <li><b>2</b><span>patent filings as inventor</span></li>
-      <li><b>11</b><span>conference talks</span></li>
-      <li><b>8</b><span>theses supervised</span></li>
-      <li><b>13</b><span>academic, clinical and industry partners</span></li>
-    </ul>
   </div>
+  <ul class="stats" aria-label="Track record">
+    <li><b>4</b><span>JCR papers, 2 Q1 as first author</span></li>
+    <li><b>3</b><span>papers under review</span></li>
+    <li><b>2</b><span>patent filings as inventor</span></li>
+    <li><b>11</b><span>conference talks</span></li>
+    <li><b>8</b><span>theses supervised</span></li>
+    <li><b>13</b><span>academic, clinical and industry partners</span></li>
+  </ul>
 </header>
 
 <main class="wrap">
