@@ -79,11 +79,12 @@
   .rows ul.pts li{margin:0 0 .45rem}
   .stack{margin-top:.6rem !important;font-size:.9rem;color:var(--slate)}
 
-  .figs{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1rem;margin-top:1rem}
-  .figs figure{margin:0;align-self:start;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:.75rem}
-  .figs img{display:block;width:100%;height:auto}
-  .figs figcaption{font-size:.85rem;color:var(--slate);margin-top:.4rem}
-  .figs a{display:block}
+  .figs{grid-column:1/-1;display:grid;gap:1rem;margin-top:1rem}
+  .frow{display:flex;gap:1rem;align-items:stretch}
+  .frow figure{flex:var(--r) 1 0;min-width:0;margin:0;background:#fff;border:1px solid var(--rule);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+  .frow img{display:block;width:100%;height:auto}
+  .frow figcaption{font-size:.85rem;line-height:1.4;color:var(--slate);padding:.55rem .75rem .7rem;border-top:1px solid var(--rule)}
+  .frow a{display:block}
 
   /* collaborations */
   .collab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3rem;border-top:1.5px solid var(--ink)}
@@ -130,16 +131,10 @@
   .card .strip.two{grid-template-columns:repeat(2,minmax(0,1fr))}
   .card .strip.two img{aspect-ratio:16/9}
   .card.tall img{object-position:center 25%}
-  .figs.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .figs.three img{aspect-ratio:4/3;object-fit:cover}
-  .figs.three .span2{grid-column:span 2}
-  .figs.three .span2 img,.figs.three .span3 img{aspect-ratio:auto;object-fit:contain}
-  .figs.three .span3{grid-column:1/-1}
-  .figs.three .nocrop img{aspect-ratio:auto;object-fit:contain;height:auto}
   .pubs li.th{grid-template-columns:4.5rem 9rem minmax(0,1fr)}
   .pubs .thumb{display:block;width:9rem;height:6rem;object-fit:contain;background:#fff;border:1px solid var(--rule);border-radius:6px;padding:.25rem}
   @media (max-width:900px){.hl{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media (max-width:760px){.figs.three .span2,.figs.three .span3{grid-column:auto}.hl{grid-template-columns:1fr}.figs.three{grid-template-columns:1fr}.pubs li.th{grid-template-columns:1fr}}
+  @media (max-width:760px){.frow{flex-direction:column}.frow figure{flex:none}.hl{grid-template-columns:1fr}.pubs li.th{grid-template-columns:1fr}}
   footer.wrap{margin-top:6rem;padding-bottom:3rem}
   footer .inner{border-top:1.5px solid var(--ink);padding-top:2.5rem}
   footer .big{font-size:clamp(1.5rem,3.5vw,2.25rem);font-weight:600;letter-spacing:-0.02em;margin:0 0 1rem}
@@ -150,7 +145,7 @@
     header.hero{grid-template-columns:1fr;padding-top:2rem}
     .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem 1.5rem}
     .side{max-width:22rem}
-    .rows > li,.feature .cap,.figs,.collab,.focus{grid-template-columns:1fr}
+    .rows > li,.feature .cap,.collab,.focus{grid-template-columns:1fr}
     .pubs li{grid-template-columns:1fr;gap:.15rem}
     .skills{grid-template-columns:1fr;gap:.1rem}
     .skills dd{margin-bottom:.6rem}
@@ -246,8 +241,10 @@
           <p class="stack">Mechanical design, CAD, 3D printing, machining, control engineering, LSTM, NI DAQ</p>
         </div>
         <div class="figs">
-          <figure><a href="media/exploded.jpg"><img src="media/exploded.jpg" alt="Exploded isometric view of the artificial ventricular chamber: transparent PMMA enclosure, silicone membrane, valve rings, bileaflet prostheses, pressure transducer and inclined tray" loading="lazy" width="1430" height="945"></a><figcaption>Exploded view of the ventricular chamber</figcaption></figure>
-          <figure><a href="media/circuit-3d.jpg"><img src="media/circuit-3d.jpg" alt="Colour 3D view of the closed cardiovascular circuit: preload reservoir, atrial and ventricular chambers, silicone aorta and arterial network, venous return, peripheral resistances, and the pneumatic drive with proportional valves" loading="lazy" width="1800" height="984"></a><figcaption>The chamber within the closed circuit: hydraulic and pneumatic lines and pressure taps</figcaption></figure>
+          <div class="frow">
+            <figure style="--r:1.513"><a href="media/exploded.jpg"><img src="media/exploded.jpg" alt="Exploded isometric view of the artificial ventricular chamber: transparent PMMA enclosure, silicone membrane, valve rings, bileaflet prostheses, pressure transducer and inclined tray" loading="lazy" width="1430" height="945"></a><figcaption>Exploded view of the ventricular chamber</figcaption></figure>
+            <figure style="--r:1.829"><a href="media/circuit-3d.jpg"><img src="media/circuit-3d.jpg" alt="Colour 3D view of the closed cardiovascular circuit: preload reservoir, atrial and ventricular chambers, silicone aorta and arterial network, venous return, peripheral resistances, and the pneumatic drive with proportional valves" loading="lazy" width="1800" height="984"></a><figcaption>The chamber within the closed circuit: hydraulic and pneumatic lines and pressure taps</figcaption></figure>
+          </div>
         </div>
       </li>
       <li>
@@ -289,12 +286,16 @@
           </ul>
           <p class="stack">MRI (GE SIGNA 3T), Echo-Doppler and B-mode ultrasound (GE Versana), PulsePen tonometry, ethics protocols</p>
         </div>
-        <div class="figs three">
-          <figure class="nocrop"><img src="media/doppler.jpg" alt="Javier Orera acquiring a carotid Echo-Doppler recording on a volunteer" loading="lazy"><figcaption>Carotid Echo-Doppler acquisition</figcaption></figure>
-          <figure class="nocrop"><img src="media/salvi-tonometry.jpg" alt="Dr Paolo Salvi performing applanation tonometry on Javier Orera during the in-vivo campaign" loading="lazy"><figcaption>Applanation tonometry with Dr Paolo Salvi, in-vivo campaign, May 2025</figcaption></figure>
-          <figure><a href="media/paper-cbm.jpg"><img src="media/paper-cbm.jpg" alt="Figure: network of elastic arteries, measured lumen area data, and time-resolved reconstructed Young modulus, flow and pressure signals" loading="lazy" style="object-fit:contain;background:#fff"></a><figcaption>Time-resolved reconstruction of flow, pressure and stiffness</figcaption></figure>
-          <figure><a href="media/doppler-segmentation.jpg"><img src="media/doppler-segmentation.jpg" alt="B-mode ultrasound frame of the carotid with probabilistic segmentation of the upper and lower arterial walls and the measured diameter" loading="lazy"></a><figcaption>AI segmentation of the carotid walls on B-mode ultrasound</figcaption></figure>
-          <figure class="span2"><a href="media/doppler-screen.jpg"><img src="media/doppler-screen.jpg" alt="Pulsed-wave Doppler screen of the carotid with wall segmentation, 13 sampling positions and the extracted maximum-velocity envelope" loading="lazy"></a><figcaption>Pulsed-wave Doppler on the GE Versana with wall segmentation and the extracted velocity envelope, from the paper on time-resolved lumen area reconstruction with PINNs</figcaption></figure>
+        <div class="figs">
+          <div class="frow">
+            <figure style="--r:2.126"><a href="media/doppler.jpg"><img src="media/doppler.jpg" alt="Javier Orera acquiring a carotid Echo-Doppler recording on a volunteer" loading="lazy"></a><figcaption>Carotid Echo-Doppler acquisition on a volunteer</figcaption></figure>
+            <figure style="--r:1.101"><a href="media/doppler-segmentation.jpg"><img src="media/doppler-segmentation.jpg" alt="B-mode ultrasound frame of the carotid with probabilistic segmentation of the upper and lower arterial walls and the measured diameter" loading="lazy"></a><figcaption>AI segmentation of the carotid walls (B-mode)</figcaption></figure>
+            <figure style="--r:0.75"><a href="media/salvi-tonometry.jpg"><img src="media/salvi-tonometry.jpg" alt="Dr Paolo Salvi performing applanation tonometry on Javier Orera during the in-vivo campaign" loading="lazy"></a><figcaption>Applanation tonometry with Dr Paolo Salvi, May 2025</figcaption></figure>
+          </div>
+          <div class="frow">
+            <figure style="--r:1.335"><a href="media/doppler-screen.jpg"><img src="media/doppler-screen.jpg" alt="Pulsed-wave Doppler screen of the carotid with wall segmentation, 13 sampling positions and the extracted maximum-velocity envelope" loading="lazy"></a><figcaption>Pulsed-wave Doppler on the GE Versana with wall segmentation and the extracted velocity envelope</figcaption></figure>
+            <figure style="--r:1.286"><a href="media/paper-cbm.jpg"><img src="media/paper-cbm.jpg" alt="Figure: network of elastic arteries, measured lumen area data, and time-resolved reconstructed Young modulus, flow and pressure signals" loading="lazy"></a><figcaption>Time-resolved reconstruction of flow, pressure and wall stiffness from the measured signals</figcaption></figure>
+          </div>
         </div>
       </li>
       <li>
@@ -309,11 +310,15 @@
           </ul>
           <p class="stack">Mold design, silicone casting, Instron testing, experimental mechanics</p>
         </div>
-        <div class="figs three">
-          <figure class="span3"><a href="media/silicone-fabrication.jpg"><img src="media/silicone-fabrication.jpg" alt="Silicone aortic arch fabrication: 3D-printed molds, silicone injection, 3-hour curing and demolding" loading="lazy"></a><figcaption>Silicone casting of an aortic arch, from 3D-printed mold to demolded vessel</figcaption></figure>
-          <figure class="span3"><a href="media/aorta-cad.jpg"><img src="media/aorta-cad.jpg" alt="Two-part casting mold for the patient-specific aorta: cavity half, and pin half with the soluble PVA core seated in its cavity" loading="lazy"></a><figcaption>Patient-specific aorta from CT, designed in Autodesk Fusion: two-part casting mold with the soluble PVA core (red) seated in the pin half</figcaption></figure>
-          <figure class="nocrop"><a href="media/silicone-tree.jpg"><img src="media/silicone-tree.jpg" alt="Full silicone arterial tree on the rig, labelled from the Circle of Willis to the tibial arteries" loading="lazy"></a><figcaption>The full silicone arterial tree, from the Circle of Willis to the tibial arteries</figcaption></figure>
-          <figure class="span2"><a href="media/silicone-samples.jpg"><img src="media/silicone-samples.jpg" alt="Silicone carotid, jugular, aorta and vena cava samples in the transmural pressure–area test chamber" loading="lazy"></a><figcaption>Silicone arteries and veins in the pressure–area test chamber</figcaption></figure>
+        <div class="figs">
+          <div class="frow">
+            <figure style="--r:4.235"><a href="media/silicone-fabrication.jpg"><img src="media/silicone-fabrication.jpg" alt="Silicone aortic arch fabrication: 3D-printed molds, silicone injection, 3-hour curing and demolding" loading="lazy"></a><figcaption>Silicone casting of an aortic arch, from 3D-printed mold to demolded vessel</figcaption></figure>
+          </div>
+          <div class="frow">
+            <figure style="--r:1.316"><a href="media/aorta-cad.jpg"><img src="media/aorta-cad.jpg" alt="Two-part casting mold for the patient-specific aorta: cavity half, and pin half with the soluble PVA core seated in its cavity" loading="lazy"></a><figcaption>Patient-specific aorta from CT: two-part mold with the soluble PVA core (red) seated in the pin half</figcaption></figure>
+            <figure style="--r:1.005"><a href="media/silicone-tree.jpg"><img src="media/silicone-tree.jpg" alt="Full silicone arterial tree on the rig, labelled from the Circle of Willis to the tibial arteries" loading="lazy"></a><figcaption>The complete silicone arterial tree</figcaption></figure>
+            <figure style="--r:1.347"><a href="media/silicone-samples.jpg"><img src="media/silicone-samples.jpg" alt="Silicone carotid, jugular, aorta and vena cava samples in the transmural pressure–area test chamber" loading="lazy"></a><figcaption>Silicone arteries and veins in the pressure–area test chamber</figcaption></figure>
+          </div>
         </div>
       </li>
     </ul>
