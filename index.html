@@ -60,6 +60,7 @@
   .links .cv{background:var(--ink);color:var(--paper);text-decoration:none;padding:.45rem 1rem;border-radius:999px}
   .links .cv:hover{background:var(--artery);color:#fff}
   .summary{margin:2rem 0 0;max-width:38rem;padding-top:1.5rem;border-top:1px solid var(--rule);text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+  .summary b{font-weight:600}
   .langs{margin:1rem 0 0;font-size:.95rem;color:var(--slate)}
 
   .side{display:grid;gap:1.25rem}
@@ -155,9 +156,14 @@
 
   @media (max-width:1000px) and (min-width:761px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
   @media (max-width:760px){
-    header.hero{grid-template-columns:1fr;padding-top:2rem}
+    header.hero{display:flex;flex-direction:column;gap:0;padding-top:2rem}
+    .intro,.side{display:contents}
+    .name{order:1}.role{order:2}.intro .links{order:3}
+    .portrait{order:4;max-width:22rem;margin-top:1.5rem}
+    .summary{order:5;margin-top:1.5rem}.langs{order:6}
+    .plot{order:7;max-width:22rem;margin-top:1.5rem}
+    .stats{order:8;margin-top:1.5rem}
     .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem 1.5rem}
-    .side{max-width:22rem}
     .rows > li,.feature .cap,.collab,.focus{grid-template-columns:1fr}
     .pubs li{grid-template-columns:1fr;gap:.15rem}
     .skills{grid-template-columns:1fr;gap:.1rem}
@@ -185,14 +191,13 @@
     <h1 class="name">Javier Orera <span class="deg">· PhD</span></h1>
     <p class="role">Mechanical and biomedical engineer, applied machine learning scientist</p>
     <ul class="links">
-      <li><a class="cv" href="cv.pdf">Download CV</a></li>
-      <li><a href="mailto:jvrorera23@gmail.com">Email</a></li>
-      <li><a href="https://www.linkedin.com/in/javier-orera-a1339314b/">LinkedIn</a></li>
       <li><a href="https://scholar.google.es/citations?user=oalTjAYAAAAJ">Google Scholar</a></li>
-      <li><a href="https://orcid.org/0009-0000-0713-6726">ORCID</a></li>
+      <li><a href="https://www.linkedin.com/in/javier-orera-a1339314b/">LinkedIn</a></li>
       <li><a href="https://github.com/jorerae">GitHub</a></li>
+      <li><a href="https://orcid.org/0009-0000-0713-6726">ORCID</a></li>
+      <li><a href="mailto:jvrorera23@gmail.com">Email</a></li>
     </ul>
-    <p class="summary">Multidisciplinary engineer combining data science, physics-based modelling, AI and hands-on medical-device development. I build physics-informed AI that turns sparse clinical data into patient-specific cardiovascular biomarkers, and the hardware that validates it. Seven years of hands-on machine learning, with industry data science at CAF Digital Services and Fersa Bearings, and research in Spain, Germany (TUM, RWTH Aachen), the UK (King&rsquo;s College London) and China (Sichuan University of Technology). Inventor on two patent filings. I want to bring this to robotic and image-guided surgery, AI pipelines for clinical and imaging data, medical-device R&amp;D, cardiovascular digital twins and AI agents for healthcare.</p>
+    <p class="summary">Multidisciplinary engineer combining <b>data science, physics-based modelling, AI</b> and hands-on <b>medical-device development</b>. I build <b>physics-informed AI</b> that turns sparse clinical data into <b>patient-specific cardiovascular biomarkers</b>, and the hardware that validates it. <b>Seven years of hands-on machine learning</b>, with industry data science at <b>CAF Digital Services</b> and <b>Fersa Bearings</b>, and research in Spain, Germany (<b>TUM, RWTH Aachen</b>), the UK (<b>King&rsquo;s College London</b>) and China (Sichuan University of Technology). <b>Inventor on two patent filings.</b> I want to bring this to <b>robotic and image-guided surgery</b>, AI pipelines for clinical and imaging data, <b>medical-device R&amp;D</b>, cardiovascular digital twins and AI agents for healthcare.</p>
     <p class="langs">Spanish (native), English C1, German C1, Mandarin Chinese B2, French A2</p>
   </div>
   <div class="side">
@@ -576,9 +581,11 @@
 <footer class="wrap" id="contact"><div class="inner">
   <p class="big">Contact</p>
   <ul class="links">
-    <li><a class="cv" href="mailto:jvrorera23@gmail.com">jvrorera23@gmail.com</a></li>
+    <li><a class="cv" href="cv.pdf">Download CV</a></li>
+    <li><a href="mailto:jvrorera23@gmail.com">jvrorera23@gmail.com</a></li>
+    <li><a href="https://scholar.google.es/citations?user=oalTjAYAAAAJ">Google Scholar</a></li>
     <li><a href="https://www.linkedin.com/in/javier-orera-a1339314b/">LinkedIn</a></li>
-    <li><a href="cv.pdf">CV (PDF)</a></li>
+    <li><a href="https://github.com/jorerae">GitHub</a></li>
   </ul>
   <small>© 2026 Javier Orera</small>
 </div></footer>
